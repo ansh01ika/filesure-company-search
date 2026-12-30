@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company search · FileSure</title>
+<meta name="description" content="Search 600 Indian companies by name, former name or company number. Filter by state and status.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#search">Skip to search</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="brand">FileSure <span>Company search</span></p>
+    <p class="tagline">Every Indian company and LLP, in one place. Find a company the way you remember it, not the way it was registered.</p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <form class="searchbar" id="search-form" role="search" autocomplete="off">
+    <label class="visually-hidden" for="q">Company name, former name or company number</label>
+    <svg class="searchbar__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 2a7 7 0 105.2 11.7l3.5 3.6 1.4-1.4-3.5-3.6A7 7 0 009 2zm0 2a5 5 0 110 10A5 5 0 019 4z"/></svg>
+    <input id="q" name="q" type="search" placeholder="Try “chandka textiles”, “Yashodeep Infra” or “PTC100274”" aria-describedby="q-hint" spellcheck="false">
+    <button type="button" class="clear" id="clear" hidden aria-label="Clear search">Clear</button>
+  </form>
+  <p class="hint" id="q-hint">Spelling does not have to be exact. Former names and company numbers work too. Press <kbd>/</kbd> to search.</p>
+
+  <section class="filters" aria-label="Filters">
+    <div class="filter">
+      <h2 class="filter__title">State</h2>
+      <div class="chips" id="state-chips" role="group" aria-label="Filter by state"></div>
+    </div>
+    <div class="filter">
+      <h2 class="filter__title">Status</h2>
+      <div class="chips" id="status-chips" role="group" aria-label="Filter by status"></div>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-live="polite">
+    <div class="results__head">
+      <p class="count" id="count"></p>
+      <p class="active-filters" id="active-filters"></p>
+    </div>
+    <ol class="cards" id="cards"></ol>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Data: 600 sample companies, 10 states, four statuses. Search runs in your browser; nothing you type is sent anywhere.</p>
+    <p class="foot__small">Built by Anshika Singh as a FileSure take-home project.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
